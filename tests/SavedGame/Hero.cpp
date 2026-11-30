@@ -28,7 +28,7 @@ namespace h3svg
           .reserved = {0, 0, 0, 0}
         }
       },
-      .is_female = true,
+      .gender = Gender::Female,
       .use_custom_biography = true,
       .biography = "Born on Monday",
       .owner = PlayerColor::Green,
@@ -185,7 +185,7 @@ namespace h3svg
       "\x00\x00\x00\x00" // object_class_under
       "\x00" // has_object_under
       "\x00\x00\x00\x00" // object_properties_under
-      "\x01" // is_female
+      "\x01" // gender
       "\x01" // use_custom_biography
       "\x0e\x00\x00\x00" "Born on Monday" // biography
       "\x03" // owner

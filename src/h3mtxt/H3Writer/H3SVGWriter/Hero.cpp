@@ -15,7 +15,7 @@ namespace h3svg
     writeData(hero.object_under.objectClass());
     writeData(hero.has_object_under);
     writeObjectPropetiesVariant(hero.object_under);
-    writeData(hero.is_female);
+    writeData(hero.gender);
     writeData(hero.use_custom_biography);
     writeString32(hero.biography);
     writeData(hero.owner);

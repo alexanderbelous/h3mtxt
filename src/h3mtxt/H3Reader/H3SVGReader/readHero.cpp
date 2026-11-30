@@ -52,7 +52,7 @@ namespace h3svg
     const ObjectClass object_class_under = readEnum<ObjectClass>();
     hero.has_object_under = readBool();
     hero.object_under = readObjectPropertiesVariant(object_class_under);
-    hero.is_female = readBool();
+    hero.gender = readEnum<Gender>();
     hero.use_custom_biography = readBool();
     hero.biography = readString32();
     hero.owner = readEnum<PlayerColor>();

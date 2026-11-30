@@ -385,7 +385,7 @@ namespace h3json
     static constexpr std::string_view kCoordinatesPacked = "coordinates_packed";
     static constexpr std::string_view kHasObjectUnder = "has_object_under";
     static constexpr std::string_view kObjectUnder = "object_under";
-    static constexpr std::string_view kIsFemale = "is_female";
+    static constexpr std::string_view kGender = "gender";
     static constexpr std::string_view kUseCustomBiography = "use_custom_biography";
     static constexpr std::string_view kBiography = "biography";
     static constexpr std::string_view kOwner = "owner";

@@ -23,6 +23,7 @@ namespace h3svg
   using ::h3m::CustomHero;
   using ::h3m::EnumBitmask;
   using ::h3m::EnumIndexedArray;
+  using ::h3m::Gender;
   using ::h3m::HeroClass;
   using ::h3m::HeroPortrait;
   using ::h3m::HeroType;

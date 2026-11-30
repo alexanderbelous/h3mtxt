@@ -19,7 +19,7 @@ namespace h3json
     readField(Fields::kCoordinatesPacked, hero.coordinates_packed);
     readField(Fields::kHasObjectUnder, hero.has_object_under);
     readField(Fields::kObjectUnder, hero.object_under);
-    readField(Fields::kIsFemale, hero.is_female);
+    readField(Fields::kGender, hero.gender);
     readField(Fields::kUseCustomBiography, hero.use_custom_biography);
     readField(Fields::kBiography, hero.biography);
     readField(Fields::kOwner, hero.owner);

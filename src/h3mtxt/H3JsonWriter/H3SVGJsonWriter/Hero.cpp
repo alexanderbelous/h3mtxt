@@ -72,7 +72,7 @@ namespace Medea_NS
     out.writeField(Fields::kCoordinatesPacked, hero.coordinates_packed);
     out.writeField(Fields::kHasObjectUnder, hero.has_object_under);
     out.writeField(Fields::kObjectUnder, hero.object_under);
-    out.writeField(Fields::kIsFemale, hero.is_female);
+    out.writeField(Fields::kGender, hero.gender);
     out.writeField(Fields::kUseCustomBiography, hero.use_custom_biography);
     out.writeField(Fields::kBiography, hero.biography);
     out.writeField(Fields::kOwner, hero.owner);

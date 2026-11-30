@@ -4,6 +4,7 @@
 
 #include <h3mtxt/Map/Constants/ArtifactSlot.h>
 #include <h3mtxt/Map/Constants/ArtifactType.h>
+#include <h3mtxt/Map/Constants/Gender.h>
 #include <h3mtxt/Map/Constants/HeroClass.h>
 #include <h3mtxt/Map/Constants/HeroPortrait.h>
 #include <h3mtxt/Map/Constants/HeroType.h>
@@ -99,7 +100,7 @@ namespace h3svg
     // This field acts as a temporary storage for the original value of Tile::object_properties
     // while the hero occupies the tile. Genius design.
     ObjectPropertiesVariant object_under;
-    Bool is_female {};
+    Gender gender {};
     // If 0, the default biography will be displayed for this hero, otherwise the custom one (i.e. Hero::biography).
     Bool use_custom_biography = false;
     // String length is 32-bit.

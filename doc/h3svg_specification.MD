@@ -686,7 +686,7 @@ except `allow_normal_win` and `applies_to_computer`.
 | object_class_under         | `uint32`    | 4             | Enum `ObjectClass` of the object on the same tile under the hero                  |
 | has_object_under           | `Bool`      | 1             | Indicates whether there is an actionable object under the hero                    |
 | object_properties_under    | `uint8[4]`  | 4             | "Simple" properties of the object on the same tile under the hero                 |
-| is_female                  | `Bool`      | 1             | 1 if the hero is female, 0 otherwise                                              |
+| gender                     | `uint8`     | 1             | Enum [`Gender`](../src/h3mtxt/Map/Constants/Gender.h)                             |
 | use_custom_biography       | `Bool`      | 1             | 1 if the custom biography should be displayed, 0 otherwise                        |
 | biography                  | `String32`  | varies        | The hero's biography                                                              |
 | owner                      | `uint8`     | 1             | Enum `PlayerColor`                                                                |
