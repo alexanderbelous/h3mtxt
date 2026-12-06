@@ -71,19 +71,19 @@ namespace h3m
     // The size of the inline storage (in bytes).
     static constexpr std::size_t kInlineStorageSize = sizeof(void*);
 
-    // \return true if ObjectProperties<T> should be inline, false otherwise.
+    // Stores true if ObjectProperties<T> should be inline, false otherwise.
+    // Note: implemented as a variable template rather than a consteval member function
+    // to work around an AppleClang bug where a consteval static member used within its
+    // own (still incomplete) class is incorrectly rejected in constant expressions.
     template<ObjectPropertiesType T>
-    static consteval bool isInline()
-    {
-      return (sizeof(ObjectProperties<T>) <= kInlineStorageSize) &&
-             (alignof(ObjectProperties<T>) <= alignof(void*));
-    }
+    static constexpr bool kIsInline = (sizeof(ObjectProperties<T>) <= kInlineStorageSize) &&
+                                      (alignof(ObjectProperties<T>) <= alignof(void*));
 
     // Alias template storing ObjectProperties<T> for types that should be inline,
     // NonInlineAlternative<ObjectProperties<T>> otherwise.
     template<ObjectPropertiesType T>
-    using AlternativeImpl = std::conditional_t<isInline<T>(), ObjectProperties<T>,
-                                                              Detail_NS::NonInlineAlternative<ObjectProperties<T>>>;
+    using AlternativeImpl = std::conditional_t<kIsInline<T>, ObjectProperties<T>,
+                                               Detail_NS::NonInlineAlternative<ObjectProperties<T>>>;
 
     template<class T>
     struct Traits;
@@ -100,7 +100,7 @@ namespace h3m
   public:
     // This is so that we can guarantee that ObjectPropertiesVariant never stores a null pointer
     // for some non-inline alternative.
-    static_assert(isInline<ObjectPropertiesType::NONE>(),
+    static_assert(kIsInline<ObjectPropertiesType::NONE>,
                   "ObjectProperties<ObjectPropertiesType::NONE> must be stored in the inline storage.");
     static_assert(std::is_nothrow_default_constructible_v<ObjectProperties<ObjectPropertiesType::NONE>>,
                   "ObjectProperties<ObjectPropertiesType::NONE> must have a non-throwing default constructor");
