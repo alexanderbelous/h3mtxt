@@ -60,7 +60,7 @@ namespace Medea_NS
     }
     else
     {
-      out.writeComment("\"main_town\" field is missing because the player doesn't have a designated main town.");
+      out.writeField(Fields::kMainTown, std::nullopt);
     }
     out.writeField(Fields::kHasRandomHeroes, value.has_random_heroes);
     out.writeField(Fields::kStartingHero, value.starting_hero);

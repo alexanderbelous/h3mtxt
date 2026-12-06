@@ -8,6 +8,7 @@
 #include <h3mtxt/Medea/FieldsWriter.h>
 
 #include <array>
+#include <optional>
 #include <span>
 #include <string>
 #include <type_traits>
@@ -68,6 +69,10 @@ namespace Medea_NS
       return static_cast<std::underlying_type_t<T>>(value);
     }
   };
+
+  // Serialize std::nullopt_t as JsonDataType::Null.
+  template<>
+  inline constexpr JsonDataType kJsonDataTypeFor<std::nullopt_t> = JsonDataType::Null;
 
   // Serialize std::string as JsonDataType::String.
   template<>
